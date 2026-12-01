@@ -106,12 +106,6 @@ class CaseStudiesDocTests(unittest.TestCase):
             "README.md does not link to docs/CASE_STUDIES.md",
         )
 
-    def test_submission_links_case_studies(self) -> None:
-        self.assertIn(
-            "docs/CASE_STUDIES.md", SUBMISSION.read_text(),
-            "SUBMISSION.md does not link to docs/CASE_STUDIES.md",
-        )
-
     def test_every_case_shows_falsify_command(self) -> None:
         for heading in ("### Case 1", "### Case 2", "### Case 3"):
             body = _section(self.text, heading)

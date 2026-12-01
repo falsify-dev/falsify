@@ -94,9 +94,6 @@ class ClaudeMdTests(unittest.TestCase):
     def test_readme_links_claude_md(self) -> None:
         self.assertIn("CLAUDE.md", README.read_text())
 
-    def test_contributing_references_claude_md(self) -> None:
-        self.assertIn("CLAUDE.md", CONTRIBUTING.read_text())
-
 
 if __name__ == "__main__":
     unittest.main()

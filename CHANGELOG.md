@@ -356,8 +356,8 @@ or exit codes; `falsify verify` behaves identically to 0.3.13.
 - **The README no longer describes the current product as a three-day
   hackathon build.** The README is this package's long description, so that
   line was the first thing a reader of the PyPI page saw about what falsify is
-  today. The origin is not removed: the 0.1.0 entry below and `SUBMISSION.md`
-  both still record it, with dates.
+  today. The origin is not removed: the 0.1.0 entry below still records it,
+  with dates.
 - **Package keywords** dropped `claude` and `hackathon` and now read
   `falsifiability, pre-registration, ai-evaluation, reproducibility, audit, CI`.
   Neither removed keyword described what the package does.
@@ -1069,8 +1069,6 @@ verdict refresh, multi-metric specs.
 - Initial public release for the Anthropic Built with Opus 4.7
   hackathon (April 21–26, 2026).
 - MIT licensed. New work — not derived from prior projects.
-- Built with Claude Code + Opus 4.7 (1M context). Every commit
-  carries a `Co-Authored-By:` trailer.
 
 [Unreleased]: https://github.com/falsify-dev/falsify/compare/v0.1.4...HEAD
 [0.1.4]: https://github.com/falsify-dev/falsify/releases/tag/v0.1.4

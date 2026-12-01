@@ -114,12 +114,6 @@ class GlossaryDocTests(unittest.TestCase):
             "CLAUDE.md does not link to docs/GLOSSARY.md",
         )
 
-    def test_submission_links_glossary(self) -> None:
-        self.assertIn(
-            "docs/GLOSSARY.md", SUBMISSION.read_text(),
-            "SUBMISSION.md does not link to docs/GLOSSARY.md",
-        )
-
 
 if __name__ == "__main__":
     unittest.main()

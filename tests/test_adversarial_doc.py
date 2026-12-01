@@ -85,9 +85,6 @@ class AdversarialDocTests(unittest.TestCase):
     def test_architecture_references_adversarial(self) -> None:
         self.assertIn("ADVERSARIAL.md", ARCHITECTURE.read_text())
 
-    def test_submission_references_adversarial(self) -> None:
-        self.assertIn("ADVERSARIAL.md", SUBMISSION.read_text())
-
     def test_no_emoji_in_adversarial(self) -> None:
         for i, ch in enumerate(self.text):
             code = ord(ch)

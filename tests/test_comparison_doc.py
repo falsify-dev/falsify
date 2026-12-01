@@ -126,9 +126,6 @@ class ComparisonDocTests(unittest.TestCase):
     def test_faq_links_comparison(self) -> None:
         self.assertIn("COMPARISON.md", FAQ.read_text())
 
-    def test_submission_links_comparison(self) -> None:
-        self.assertIn("COMPARISON.md", SUBMISSION.read_text())
-
     def test_claude_md_links_comparison(self) -> None:
         self.assertIn("COMPARISON.md", CLAUDE_MD.read_text())
 

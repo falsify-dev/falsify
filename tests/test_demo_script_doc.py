@@ -116,9 +116,6 @@ class DemoScriptDocTests(unittest.TestCase):
             "DEMO_SCRIPT.md must not contain triple-backtick fences.",
         )
 
-    def test_submission_references_demo_script(self) -> None:
-        self.assertIn("DEMO_SCRIPT.md", SUBMISSION.read_text())
-
     def test_changelog_mentions_demo_script(self) -> None:
         self.assertIn("DEMO_SCRIPT.md", CHANGELOG.read_text())
 

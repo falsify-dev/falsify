@@ -40,10 +40,6 @@ enterprise licensing if that becomes necessary.
 See [NOTICE](NOTICE) and [docs/COMMERCIAL.md](docs/COMMERCIAL.md) for
 the trademark and commercial-use policy.
 
-Contributors using Claude Code should also read
-[CLAUDE.md](CLAUDE.md) — it encodes the repo's prime directive and
-development rules.
-
 ## Code of conduct
 
 By participating, you agree to uphold the Code of Conduct. See

@@ -461,8 +461,6 @@ caches stabilize before timing (default 1).
 <details>
 <summary><b>Tooling: Claude Code, MCP server, git hook, demos</b></summary>
 
-**Working with Claude Code?** See [CLAUDE.md](CLAUDE.md).
-
 <a id="claude-code-tooling"></a>
 ### Claude Code tooling
 
