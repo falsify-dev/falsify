@@ -177,7 +177,7 @@ Paste this block verbatim into `demo.srt`.
 - YouTube upload set to Unlisted, not Private — hackathon jurors need
   the link to resolve without a Google login.
 - Video description contains: one-sentence pitch, bullet list of tech
-  (Python stdlib, 1 dep, Claude Opus 4.7 co-author), GitHub link,
+  (Python stdlib, 1 dep), GitHub link,
   submission form reference.
 
 ## Pre-submission dry run

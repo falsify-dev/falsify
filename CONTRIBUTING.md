@@ -82,8 +82,6 @@ By participating, you agree to uphold the Code of Conduct. See
 - Branch naming: `feature/<short-slug>` or `fix/<short-slug>`.
 - Commit messages: present-tense verb first, subject line under 72
   chars. Explain the *why* in the body.
-- If Claude (or any LLM) co-authored the commit, include a
-  `Co-Authored-By:` trailer.
 - One logical change per commit — easier to revert, easier to review.
 
 ## Pull requests
