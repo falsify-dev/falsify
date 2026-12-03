@@ -33,7 +33,7 @@ Option B: **an optional `subject` mapping.** It would sit alongside `model` and 
 - `system`: identifier and version of the AI system as identified by its provider.
 - `model`: identifier and version of the underlying model, where known.
 
-Each entry would carry a flag saying whether the identifier is pinned or an alias. The whole mapping is inside the hash, so it cannot be changed after the bar is fixed.
+Each entry would carry a flag saying whether the identifier is pinned or an alias. The whole mapping is inside the hash, so any change after the bar is fixed changes the hash and is detectable.
 
 Either option also needs one sentence on re-assessment. Options:
 - A new version gets a new claim, linked to the earlier one by a reference field.

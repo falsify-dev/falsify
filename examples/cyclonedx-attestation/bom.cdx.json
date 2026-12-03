@@ -99,7 +99,7 @@
       {
         "bom-ref": "ev-rekor",
         "propertyName": "prml:receipt:transparency-log",
-        "description": "Inclusion proof for the commitment in the public Rekor transparency log (shard log2025-1, log index 45932166). Append-only: the entry cannot be altered or backdated after the fact.",
+        "description": "Inclusion proof for the commitment in the public Rekor transparency log (shard log2025-1, log index 45932166). The log is append-only: altering or backdating the entry after the fact would be detectable.",
         "data": [
           { "name": "390e78d9…5590c.rekor", "contents": { "url": "https://registry.falsify.dev/390e78d9121f8f7a9029d4668d8010df7857c47fef9b06f6b2e6a98d7324590c.rekor" }, "classification": "public" }
         ],
