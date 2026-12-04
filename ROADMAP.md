@@ -75,8 +75,8 @@ basis of RAG evaluation libraries — the assumption fails twice:
 
 Consequence: a manifest can be locked, timestamped and verified TAMPER-FREE while
 the bar it encodes is under-determined. Re-run with a different judge, the verdict
-changes, and nothing in the record shows it. This is not in the §8.1 threat model,
-which lists four other non-protections.
+changes, and nothing in the record shows it. Since 2026-12-04 the §8.1 threat model
+lists this as a fifth non-protection (editorial erratum); the field itself is still open.
 
 Practice already prescribes the fix, and from two independent directions. RAG evaluation
 guidance tells practitioners to "fix the judge model per experiment" and names "comparing

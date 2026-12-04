@@ -605,6 +605,12 @@ does **NOT** protect against:
 - A producer colluding with the dataset host to alter dataset content while
   preserving its declared hash (broken hash function).
 - A producer signing a manifest with a key the verifier cannot validate.
+- A producer whose metric is scored by a model (an LLM judge) and who does not
+  record the judge's identity, version, scoring prompt and item-level cutoff in
+  the manifest. The manifest then locks only part of the bar: it verifies, and
+  the verdict can still change when the judge changes. A hosted judge can change
+  behind an unchanged name; where the provider offers no immutable identifier,
+  the judge cannot be pinned at all.
 
 Mitigations require external mechanisms: timestamping services (RFC 3161),
 public manifest registries, or signed dataset hosts.
@@ -1038,6 +1044,14 @@ Conformance is enforceable via the falsify reference test suite
 >     now rejected until it is rewritten. Replacing each alias with a copy of the
 >     node it refers to gives the same canonical bytes and the same digest, so the
 >     digest it was locked under does not change.
+
+> **v0.1 erratum (2026-12-04): judge-scored metrics in the threat model,
+> EDITORIAL.** §8.1 listed four cases PRML does not protect against. It now
+> lists a fifth: a metric scored by a model, where the manifest does not record
+> the judge. Such a manifest verifies while the bar it encodes is
+> under-determined. No named field for the judge exists yet; the open defect is
+> tracked in `ROADMAP.md`. No normative text, canonical byte, digest or
+> validation rule changes.
 
 ---
 

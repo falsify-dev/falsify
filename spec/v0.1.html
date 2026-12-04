@@ -260,7 +260,7 @@ footer.colophon a:hover { color: var(--ink); }
   <figcaption style="margin-top: 10px; font-size: 13px; color: var(--ink-3, #5a6677); font-family: 'Space Grotesk', system-ui, sans-serif; letter-spacing: 0.02em;">60-second walkthrough: what a client receives at AI handover. A completed acceptance record (illustrative, demo signatures); every receipt shown is public at registry.falsify.dev. Live at <a href="https://spec.falsify.dev/demo/" style="color: var(--ink-2);">/demo</a>.</figcaption>
 </figure>
 
-<article id="content" data-prerendered="sha256:315fa772fdd62b48baac2412dea78f51422d4cfc151e92545c0c3fbb76edb2e0">
+<article id="content" data-prerendered="sha256:ad0817cd095f01e4d7d62e97e61be6077fccca0aae2bbe542eac59a04a465cae">
 <!-- prerender: PRML-v0.1.md · marked 12.0.2 · scripts/spec-prerender.mjs — ÜRETİLMİŞ, elle düzeltme; .md düzelt ve --write koş -->
 <h1 id="prml-pre-registered-ml-manifest-specification">PRML — Pre-Registered ML Manifest Specification</h1>
 <p><strong>Version:</strong> 0.1 (Draft)
@@ -894,6 +894,12 @@ publishes only on Pass (selective publication).</li>
 <li>A producer colluding with the dataset host to alter dataset content while
 preserving its declared hash (broken hash function).</li>
 <li>A producer signing a manifest with a key the verifier cannot validate.</li>
+<li>A producer whose metric is scored by a model (an LLM judge) and who does not
+record the judge&#39;s identity, version, scoring prompt and item-level cutoff in
+the manifest. The manifest then locks only part of the bar: it verifies, and
+the verdict can still change when the judge changes. A hosted judge can change
+behind an unchanged name; where the provider offers no immutable identifier,
+the judge cannot be pinned at all.</li>
 </ul>
 <p>Mitigations require external mechanisms: timestamping services (RFC 3161),
 public manifest registries, or signed dataset hosts.</p>
@@ -1374,6 +1380,15 @@ now rejected until it is rewritten. Replacing each alias with a copy of the
 node it refers to gives the same canonical bytes and the same digest, so the
 digest it was locked under does not change.</li>
 </ol>
+</blockquote>
+<blockquote>
+<p><strong>v0.1 erratum (2026-12-04): judge-scored metrics in the threat model,
+EDITORIAL.</strong> §8.1 listed four cases PRML does not protect against. It now
+lists a fifth: a metric scored by a model, where the manifest does not record
+the judge. Such a manifest verifies while the bar it encodes is
+under-determined. No named field for the judge exists yet; the open defect is
+tracked in <code>ROADMAP.md</code>. No normative text, canonical byte, digest or
+validation rule changes.</p>
 </blockquote>
 <hr>
 <p><em>Editor&#39;s note: This document is intended to be readable, implementable, and
