@@ -18,6 +18,13 @@ Install the CLI, then `cd` into this directory:
     pip install falsify
     cd examples/first-manifest
 
+Running from a clone instead? Use `pip install -e .` at the repo root, or
+`pip install pyyaml` and call `python3 ../../falsify_prml.py` in place of
+`falsify`. The repo's `falsify.py` is a different tool (the experiment engine,
+installed as `falsify-engine`; it was the `falsify` command up to 0.2.0) and
+does not take these commands. `falsify --version` should mention `PRML` in its
+output.
+
 ### 1. Lock the bar (before the run)
 
     falsify lock accuracy.prml.yaml
