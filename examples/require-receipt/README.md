@@ -2,7 +2,7 @@
 
 For operators of leaderboards, benchmarks, model marketplaces, and review
 processes: a copy-paste gate that refuses any submission whose evaluation
-bar was not publicly locked before the run.
+bar has no public receipt or no longer matches it.
 
 - `gate.yml` — the GitHub Actions workflow (place in `.github/workflows/`)
 - `SUBMISSION.md` — requirements template for your contributors

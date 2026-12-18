@@ -49,8 +49,8 @@ paper's experiments.
 Committing the manifest to the public registry
 ([registry.falsify.dev](https://registry.falsify.dev)) additionally
 countersigns it with an independent RFC 3161 timestamp and mirrors it to a
-transparency log — so "the bar predates the run" no longer rests on the
-operator's word.
+transparency log, so the time by which the bar existed no longer rests on the
+operator's word. When the run happened still does.
 
 ## Boundary
 

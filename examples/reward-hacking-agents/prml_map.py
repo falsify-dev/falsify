@@ -4,9 +4,9 @@ RewardHackingAgents (Atinafu & Cohen, arXiv:2603.11337) measures evaluator
 tampering in ML-engineering agents and shows that locking the evaluator
 eliminates it (~50% of episodes -> 0). That lock protects the RUN, at
 runtime, from the agent. This example adds the complementary layer: a
-commitment that lets a third party verify, AFTER the fact, that the
-episode's success criterion itself was fixed before the run and never
-edited.
+commitment that lets a third party check, AFTER the fact, that the
+episode's success criterion shown to them matches the one committed at
+lock time.
 
 Offline and self-contained: no dataset download, no agent, no GPU. The
 dataset hash below is computed over a synthetic stand-in file so the

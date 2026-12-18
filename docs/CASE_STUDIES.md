@@ -124,8 +124,8 @@ Later, once the test set is ready:
     falsify-engine verdict reasoning_bench_v1     # PASS or FAIL is on record
     falsify-engine export --output reasoning_v1_audit.jsonl
 
-**What reviewers see.** The git tag proves the claim was locked
-before the evaluation ran. The audit JSONL is replayable
+**What reviewers see.** The git tag lets a reviewer check that the disclosed
+claim matches the one tagged at lock time (the tag date is the team's own clock). The audit JSONL is replayable
 end-to-end via `falsify-engine replay <run_id>`, so a skeptical reviewer
 can reproduce the verdict on their own machine using only the
 repo and the private test set.

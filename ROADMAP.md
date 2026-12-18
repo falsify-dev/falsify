@@ -20,8 +20,8 @@ the product surface:
 - `falsify-giskard` (Giskard adapter)
 - `examples/deepeval/` (runnable DeepEval integration example)
 
-A PRML manifest proves the bar was locked before the run. It never proves
-the result.
+A PRML receipt shows the bar existed no later than the receipt time and lets
+anyone check that a disclosed copy matches it. It never proves the result.
 
 ## Now (v0.3.10, about to release)
 

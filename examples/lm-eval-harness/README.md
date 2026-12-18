@@ -61,8 +61,10 @@ run uses. The scripted model answers 9/10 toy questions correctly, so
 
 ## What this does and does not prove
 
-The locked hash proves the bar was fixed no later than the recorded moment and
-has not moved since. It does **not** prove the evaluation ran after the lock,
+The locked hash records the bar as it stood at the recorded moment (your own
+clock until it is anchored, see below) and lets anyone check that a disclosed
+copy matches it. It does **not** prove that no other
+version existed, that the evaluation ran after the lock,
 that the metric implementation is sound, or that the result is representative —
 see §8.1 of the [PRML spec](https://spec.falsify.dev/v0.1) for the full
 boundary. Committing the hash to the public registry

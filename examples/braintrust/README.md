@@ -57,6 +57,7 @@ Rekor transparency log), commit the manifest at
 
 ## Scope
 
-PRML proves the bar was locked before the run. It never proves the observed
+PRML lets a reviewer check that the disclosed bar matches the version committed
+no later than the receipt time; it does not show when the run happened. It never proves the observed
 score is correct — that stays with your eval infrastructure. Spec under the Community Specification License 1.0,
 implementations MIT.

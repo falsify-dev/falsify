@@ -18,13 +18,14 @@ Every submission to this benchmark must include a **pre-registered claim**:
    ```
 
 2. **Lock it publicly**: paste it at [registry.falsify.dev](https://registry.falsify.dev)
-   and keep the receipt permalink. The receipt is independently timestamped —
-   it proves the bar existed before your results did.
+   and keep the receipt permalink. The receipt is independently timestamped:
+   it shows the bar existed no later than that time.
 
 3. **Run your eval**, then open a PR adding the manifest under `submissions/`.
 
 The gate rejects: manifests that fail PRML validation, manifests whose hash
 has no public receipt, and manifests edited after locking (exit 3, TAMPERED).
 
-**What this does NOT prove:** that your score is correct. It proves the bar
-was locked first. Score verification stays with the maintainers.
+**What this does NOT prove:** that your score is correct, or when your run
+happened. It shows the bar existed no later than the receipt time and that the
+submitted copy matches it. Score verification stays with the maintainers.

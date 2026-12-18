@@ -7,6 +7,15 @@ numbers follow [Semantic Versioning](https://semver.org).
 ## [Unreleased]
 
 ### Changed
+- Receipt wording narrowed to the PRML v0.1 erratum of 2026-10-17 (18 December
+  2026): ROADMAP, TRADEMARK, `docs/GLOSSARY.md`, `docs/CASE_STUDIES.md`, the
+  braintrust, deepeval, lighteval, lm-eval-harness, require-receipt and
+  reward-hacking-agents examples, and the spec site's eval-audit page now say
+  that a reviewer can check a disclosed copy against the version committed no
+  later than the receipt time, and that this does not show that no other version
+  existed or when the run happened. Where a lock is not anchored, the lock time is
+  stated as the producer's own clock. The README and `funding.json` no longer cite
+  the 3-of-29 count, which was withdrawn on 8 October 2026 after blind validation.
 - `.github/actions/falsify-verify`: manifests are read, validated and hashed
   with the reference implementation (`falsify_prml`, which the action already
   installs) instead of a separate canonicalizer, so the action and

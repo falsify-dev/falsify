@@ -121,7 +121,7 @@ footer.colophon a { color:var(--ink-3); text-decoration:none; border-bottom:1px 
   <tr><th>Level</th><th>What it means</th><th>What it costs</th></tr>
   <tr><td><strong>Re-runnable</strong></td><td>Someone else can run your eval harness and get a number</td><td>Docker image, deterministic seed</td></tr>
   <tr><td><strong>Reproducible</strong></td><td>Someone else gets the <em>same</em> number on the <em>same</em> bytes</td><td>Above + dataset content hash + canonical metric implementation</td></tr>
-  <tr><td><strong>Auditable</strong></td><td>A third party can verify the claim was committed <em>before</em> the experiment ran</td><td>Above + pre-experimental SHA-256 commitment + tamper-evident chain</td></tr>
+  <tr><td><strong>Auditable</strong></td><td>A third party can check that the disclosed claim matches one committed no later than a stated time, and compare that time with the run</td><td>Above + pre-experimental SHA-256 commitment + tamper-evident chain</td></tr>
 </table>
 
 <p>Re-runnable is the floor. Reproducible is what most ML governance documents ask for. Auditable is what a reproducibility audit actually needs, and it is the level the field rarely hits, because it requires a discipline imported from clinical trials and high-energy physics: <em>commit the claim before you see the result</em>.</p>

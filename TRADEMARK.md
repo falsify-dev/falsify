@@ -76,9 +76,9 @@ stays with us.
 We do not operate a certification programme, and no mark in this repository is a
 certification mark. Nothing published here — including a registry receipt or a
 passing conformance run — means that Falsify OÜ has certified, approved or
-endorsed any product, model or evaluation result. PRML records that an
-evaluation's bar was fixed before the run; it makes no assertion that the
-result is correct.
+endorsed any product, model or evaluation result. A PRML record shows that an
+evaluation's bar existed no later than a stated time; it makes no assertion
+about when the run happened or that the result is correct.
 
 ## Contact
 

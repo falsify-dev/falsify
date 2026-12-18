@@ -186,8 +186,8 @@ See also: [INCONCLUSIVE](#inconclusive),
 
 Locking a claim before running the experiment. The single most
 important discipline in falsify: the [hash](#hash-spec-hash)
-published at lock time is what proves the claim did not move to
-fit the data.
+published at lock time is what lets anyone check that a claim shown
+later matches the one committed then.
 See also: [Prime Directive](#prime-directive),
 [Hash (spec hash)](#hash-spec-hash),
 [ADVERSARIAL.md](ADVERSARIAL.md).

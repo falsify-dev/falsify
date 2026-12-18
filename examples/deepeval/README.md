@@ -80,9 +80,10 @@ verdict = verify_observed(lock, observed)   # PASS / FAIL / TAMPERED            
 
 ## What this does and does not prove
 
-- **Does:** prove the bar (`threshold`, `metric`, `comparator`, `dataset.hash`,
-  `seed`, `producer`) was fixed before the score was known. Moving any bound
-  field after the lock is detectable.
+- **Does:** let a reviewer check that the disclosed bar (`threshold`, `metric`,
+  `comparator`, `dataset.hash`, `seed`, `producer`) matches the version locked
+  at lock time (your own clock unless the lock is anchored). A copy with any bound field moved after the lock
+  no longer matches. It does not show when the score became known.
 - **Does not:** prove the score itself is correct, or that the producer ran the
   eval at all, or published every claim. Those need execution attestation and a
   publication anchor — see the PRML spec §8.1 and `docs/EMBED.md`.

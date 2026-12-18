@@ -57,8 +57,11 @@ a fix suggestion in
 
 ## Boundary
 
-Per PRML §8.1: the commitment proves the bar predates the run and hasn't
-moved — not that the metric, dataset or result is sound. lighteval logs do
+Per PRML §8.1: the commitment lets anyone check that a disclosed copy matches
+the bar as it was locked; anchoring the lock adds an independent time by which
+it existed. It does not show
+when the run happened, that no other version existed, or that the metric,
+dataset or result is sound. lighteval logs do
 not carry a dataset content hash or seed; supply both at lock/verify time
 (the adapter's documented overrides), pinning the dataset revision you
 actually evaluate.
