@@ -6,6 +6,16 @@ numbers follow [Semantic Versioning](https://semver.org).
 
 ## [Unreleased]
 
+## [0.7.3] — 2026-12-18
+
+No change to the package code. The release publishes the narrowed receipt
+wording below in the package description that PyPI shows (the README).
+In the README, the lock-time note now says whose clock it is (the registry's,
+plus a third-party RFC 3161 time when the receipt carries a token), and the
+closing sentence of the guarantee paragraph is tied to the receipt ("no later
+than the receipt time") instead of "independently proves ... at the relevant
+time".
+
 ### Changed
 - Receipt wording narrowed to the PRML v0.1 erratum of 2026-10-17 (18 December
   2026): ROADMAP, TRADEMARK, `docs/GLOSSARY.md`, `docs/CASE_STUDIES.md`, the

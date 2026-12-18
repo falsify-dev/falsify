@@ -42,7 +42,7 @@ import re
 import sys
 import unicodedata
 
-__version__ = "0.7.2"
+__version__ = "0.7.3"
 
 EXIT_PASS = 0
 EXIT_BAD = 2

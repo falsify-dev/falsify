@@ -91,7 +91,7 @@ No install? Verify any manifest in-browser at [registry.falsify.dev](https://reg
 | Your own platform | [`docs/EMBED.md`](docs/EMBED.md): three pure functions and a five-line hook |
 | A real AI delivery | [Acceptance Evidence Pack](https://falsify.dev/pricing/#pilot), contracted through Falsify OÜ (reg. 17574308, Tallinn, Estonia) |
 
-**Current version:** falsify 0.7.2 (PRML CLI) · falsify-engine 0.7.2 — `falsify --version`.
+**Current version:** falsify 0.7.3 (PRML CLI) · falsify-engine 0.7.3 — `falsify --version`.
 
 PRML v0.2 frozen 2026-05-22. Four reference implementations (Python, JavaScript, Go, Rust), byte-equivalent on all 21 conformance vectors (13 v0.1 + 8 v0.2), 62 reject vectors and the 114-vector edge suite derived from the §3.6 formal grammar.
 
@@ -109,9 +109,9 @@ The claim was never *falsifiable*. Nobody wrote down — cryptographically, befo
 
 This is measurable, not anecdotal. A June 2026 reporting framework for AI evaluations counted how often each field of its schema is filled in across 635 benchmarks: the field for a pre-registration link was filled in for none of them, while the score fields were filled in for all of them. That describes what reaches the record, not what the teams behind it did. (An earlier count of ours across 29 published AI-assurance case studies was withdrawn on 8 October 2026 after blind validation; see the [correction](https://falsify.dev/notes/threshold-disclosure/).) If you are the one **asking** for this evidence rather than producing it, the gate and a procurement clause are at [falsify.dev/require](https://falsify.dev/require/), together with four sources that already ask for, or recommend, criteria fixed before results are known.
 
-**This isn't what MLflow, Docker, or Model Cards do.** MLflow tracks what happened during a run. Docker and DVC let you re-run. Model Cards and Datasheets describe a model after it ships. All three are *post-hoc* — written after the result is known. PRML is *pre-hoc*: the claim is committed before the result is observable. After the fact every other tool still lets you quietly adjust the story; PRML changes the hash and breaks the audit trail the moment you try.
+**This isn't what MLflow, Docker, or Model Cards do.** MLflow tracks what happened during a run. Docker and DVC let you re-run. Model Cards and Datasheets describe a model after it ships. All three are *post-hoc* — written after the result is known. PRML is *pre-hoc*: you commit the claim before the result is observable. After the fact every other tool still lets you quietly adjust the story; PRML changes the hash and breaks the audit trail the moment you try.
 
-PRML does not prove an ML result is true. It lets anyone check that a disclosed evaluation claim matches the one committed at lock time (an independent time once the lock has a registry receipt; otherwise the producer's own clock), so a claim rewritten after that no longer passes as the original. It does not show when the run happened. That is a smaller guarantee than reproducibility — and a different one. It is evidence, not authority. The governance process that decides whether a model ships still decides; PRML independently proves which criteria object existed at the relevant time, outside the deployment's own history.
+PRML does not prove an ML result is true. It lets anyone check that a disclosed evaluation claim matches the one committed at lock time (with a registry receipt, the registry's clock, plus a third-party RFC 3161 time when the receipt carries a timestamp token; otherwise the producer's own clock), so a claim rewritten after that no longer passes as the original. It does not show when the run happened. That is a smaller guarantee than reproducibility — and a different one. It is evidence, not authority. The governance process that decides whether a model ships still decides; a registry receipt adds a record, outside the deployment's own history, that this criteria object existed no later than the receipt time.
 
 **Falsify fixes this with a single idea from science:** you must pre-register the claim *before* you run the experiment — the `falsify lock` → `falsify verify` flow shown at the top. If you change the spec after seeing the data, the hash changes, the audit trail breaks, and CI fails with exit code 3.
 
@@ -307,7 +307,7 @@ Consume falsify's hooks from your own repo:
 ```yaml
 repos:
   - repo: https://github.com/falsify-dev/falsify
-    rev: v0.7.2
+    rev: v0.7.3
     hooks:
       - id: falsify-guard
       - id: falsify-doctor
@@ -577,17 +577,17 @@ Run `make dogfood` to re-verify. CI runs these on every PR.
 
 See [CHANGELOG.md](CHANGELOG.md) for release history.
 
-> **Latest — 2026-11-25** · **falsify 0.7.2** on PyPI: rejects YAML anchors and aliases, as spec §3.1 now requires of input (PRML v0.1 erratum of 2026-11-25); the reject suite is 62 vectors. 0.7.1 (2026-11-15) accepted `code` as an optional mapping, as spec §2.2 lists it (third part of the PRML v0.1 erratum of 2026-11-15), with an edge suite of 114 vectors. 0.7.0 (same day) followed the second part of the PRML v0.1 erratum of 2026-11-15 (YAML mapping keys must be strings; U+FFFE, U+FFFF and U+10FFFF are rejected; field types of the published schema are checked; `lock` writes `created_at` as `YYYY-MM-DDTHH:MM:SSZ`; a nested `threshold` renders by its spelling); the edge suite was 113 vectors and the reject suite 60. 0.6.0 (same day) followed the first part (a YAML plain scalar is a number only when spelled as a JSON number; unquoted timestamps, non-finite numbers, an out-of-range `seed`, a sequence inside a sequence and nesting past 100 levels are rejected; empty collections render `{}` and `[]`); no published vector or digest changed, the edge suite grew to 108 vectors and the reject suite to 40 at the time. 0.5.3 (2026-11-02): repository links point to the `falsify-dev` GitHub organisation and the conformance fixtures use `producer.id: falsify.dev` (no behaviour change); 0.5.2 made the wheel ship `falsify_linkage.py` and `falsify linkage start|finish|verify` works from the `falsify` command (0.5.1 left the module out); 0.5.1 added `--json` on `verify`, `lock` and `hash`; 0.5.0 added `falsify anchor` and `falsify receipt verify` (RFC 3161 + Rekor, offline), `init` writes a lockable manifest, `attest --as test-result`; v0.3.13 (2026-08-23) fixed three specification defects and expanded the negative-conformance suite from 14 to 20 vectors. The conformance suite stays at 21 positive vectors, with 62 reject vectors, across the four reference implementations. Registry receipts carry an RFC 3161 countersignature and a Rekor v2 mirror.
+> **Latest — 2026-12-18** · **falsify 0.7.3** on PyPI: no code change; this README, which PyPI shows as the package description, follows the narrowed receipt wording (PRML v0.1 erratum of 2026-10-17) and drops a withdrawn count. 0.7.2 (2026-11-25) rejected YAML anchors and aliases, as spec §3.1 now requires of input (PRML v0.1 erratum of 2026-11-25); the reject suite is 62 vectors. 0.7.1 (2026-11-15) accepted `code` as an optional mapping, as spec §2.2 lists it (third part of the PRML v0.1 erratum of 2026-11-15), with an edge suite of 114 vectors. 0.7.0 (same day) followed the second part of the PRML v0.1 erratum of 2026-11-15 (YAML mapping keys must be strings; U+FFFE, U+FFFF and U+10FFFF are rejected; field types of the published schema are checked; `lock` writes `created_at` as `YYYY-MM-DDTHH:MM:SSZ`; a nested `threshold` renders by its spelling); the edge suite was 113 vectors and the reject suite 60. 0.6.0 (same day) followed the first part (a YAML plain scalar is a number only when spelled as a JSON number; unquoted timestamps, non-finite numbers, an out-of-range `seed`, a sequence inside a sequence and nesting past 100 levels are rejected; empty collections render `{}` and `[]`); no published vector or digest changed, the edge suite grew to 108 vectors and the reject suite to 40 at the time. 0.5.3 (2026-11-02): repository links point to the `falsify-dev` GitHub organisation and the conformance fixtures use `producer.id: falsify.dev` (no behaviour change); 0.5.2 made the wheel ship `falsify_linkage.py` and `falsify linkage start|finish|verify` works from the `falsify` command (0.5.1 left the module out); 0.5.1 added `--json` on `verify`, `lock` and `hash`; 0.5.0 added `falsify anchor` and `falsify receipt verify` (RFC 3161 + Rekor, offline), `init` writes a lockable manifest, `attest --as test-result`; v0.3.13 (2026-08-23) fixed three specification defects and expanded the negative-conformance suite from 14 to 20 vectors. The conformance suite stays at 21 positive vectors, with 62 reject vectors, across the four reference implementations. Registry receipts carry an RFC 3161 countersignature and a Rekor v2 mirror.
 
 <a id="roadmap"></a>
 ### Roadmap
 
 Two roadmaps run alongside each other:
 
-- **CLI tool roadmap:** [ROADMAP.md](ROADMAP.md) — `falsify` features, integrations, dependencies. **Current CLI: falsify 0.7.2 on PyPI.**
+- **CLI tool roadmap:** [ROADMAP.md](ROADMAP.md) — `falsify` features, integrations, dependencies. **Current CLI: falsify 0.7.3 on PyPI.**
 - **Specification roadmap:** [spec/v0.2/ROADMAP.md](spec/v0.2/ROADMAP.md) — PRML format evolution, canonicalization grammar, conformance. **Spec v0.2 frozen 2026-05-22.** v0.3 design backlog open under [`spec/v0.3-backlog/`](spec/v0.3-backlog/) (claim trees, suite manifests, selective-disclosure resistance via `leaves_total`).
 
-The CLI is downstream of the spec: spec v0.2 frozen 2026-05-22; the CLI tracks it (currently falsify 0.7.2). Spec v0.3 work is in [`spec/v0.3-backlog/`](spec/v0.3-backlog/).
+The CLI is downstream of the spec: spec v0.2 frozen 2026-05-22; the CLI tracks it (currently falsify 0.7.3). Spec v0.3 work is in [`spec/v0.3-backlog/`](spec/v0.3-backlog/).
 
 </details>
 
