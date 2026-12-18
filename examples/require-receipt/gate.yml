@@ -11,9 +11,14 @@
 # What each step proves:
 #   verify   — the manifest is valid PRML and matches its committed hash
 #              (exit 0 PASS · 3 TAMPERED · 10 FAIL when observed is checked)
-#   receipt  — the hash exists in the public registry: locked, Ed25519-signed,
-#              RFC 3161 countersigned, mirrored to the Rekor transparency log.
-#              The submitter cannot backdate it; neither can the registry.
+#   receipt  — the hash has a receipt in the public registry. This step checks
+#              only that the receipt exists, not which anchors it carries.
+#              The receipt's own time is the registry's clock (Ed25519-signed
+#              by the registry). Its RFC 3161 token and Rekor entry, when
+#              present, carry third-party times that neither the submitter nor
+#              the registry can backdate; a token added after the receipt (an
+#              outage, or a record from before 12 July 2026) is independent
+#              only for its own, later time. The permalink lists the anchors.
 
 name: require-prml-receipt
 on:
