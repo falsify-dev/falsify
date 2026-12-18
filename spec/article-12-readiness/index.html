@@ -754,12 +754,13 @@ function renderResult(score) {
     prmlBox.classList.remove("honest");
     prmlBox.innerHTML = `
       <strong>Where PRML helps you, specifically.</strong>
-      For Articles 12 and 18, a Pre-Registered ML Manifest binds your evaluation claim
-      (metric, threshold, dataset hash, producer) to a SHA-256 <em>before</em> the run.
-      That covers the tamper-evidence and 10-year-retention questions on this page
-      with arithmetic instead of process attestation. It does not solve the
-      organizational items (named retention owner, post-market cadence, incident
-      routing) — those still need humans and a written QMS.`;
+      On the Article 12 and 18 questions on this page, a Pre-Registered ML Manifest
+      records your evaluation claim (metric, threshold, dataset hash, producer) as a
+      SHA-256 when you lock it. A later edit to that manifest no longer matches its hash,
+      so the integrity question for that one record has an arithmetic answer. Article 12
+      does not itself require this, and a hash does not keep the record: retention under
+      Articles 18 and 19 is storage and process. The organizational items (named retention
+      owner, post-market cadence, incident routing) still need humans and a written QMS.`;
   } else if (b === "mat") {
     prmlBox.classList.add("honest");
     prmlBox.innerHTML = `
@@ -908,9 +909,10 @@ function hydrateFromHash() {
   if (b === "crit") {
     prmlBox.classList.remove("honest");
     prmlBox.innerHTML = `<strong>Where PRML helps you, specifically.</strong>
-      For Articles 12 and 18, a Pre-Registered ML Manifest binds your evaluation claim
-      to a SHA-256 before the run — covering tamper-evidence and 10-year retention
-      with arithmetic, not process attestation. Organizational items still need a QMS.`;
+      On the Article 12 and 18 questions, a Pre-Registered ML Manifest records your
+      evaluation claim as a SHA-256 when you lock it: a later edit no longer matches its hash.
+      Article 12 does not itself require this, and a hash does not keep the record;
+      retention and the organizational items still need storage, named owners and a QMS.`;
   } else if (b === "mat") {
     prmlBox.classList.add("honest");
     prmlBox.innerHTML = `<strong>What PRML solves, and what it doesn't.</strong>
