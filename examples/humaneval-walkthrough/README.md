@@ -6,11 +6,11 @@
 
 ---
 
-## What this walkthrough proves
+## What this walkthrough shows
 
 By the end:
 
-- A locked manifest binds the claim *"our model achieves pass@1 ≥ 0.65 on HumanEval"* to a SHA-256 digest **before** evaluation runs.
+- A locked manifest binds the claim *"our model achieves pass@1 ≥ 0.65 on HumanEval"* to a SHA-256 digest at lock time, before you run the evaluation (your own clock unless the lock is anchored).
 - The evaluation runs against the locked claim; the verifier emits a deterministic verdict.
 - A subsequent reader can recompute the SHA-256, run their own evaluation against the same dataset and model, and obtain the same verdict — without trusting the producer.
 - A tampered manifest (e.g. dropping the threshold to 0.50) is caught by the verifier with exit code 3 (TAMPERED).

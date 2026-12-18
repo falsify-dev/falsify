@@ -1,8 +1,9 @@
 # lm-evaluation-harness + PRML — lock the bar before the run
 
 [lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness)
-answers *"what score did the model get?"*. PRML answers a different question:
-*"was the bar that score had to beat fixed before anyone saw the result?"*
+answers *"what score did the model get?"*. PRML answers a narrower question:
+*"did the bar that score had to beat exist, in exactly this form, no later than
+a stated time?"*
 
 This example locks a harness claim — metric, comparator, threshold, dataset
 bytes, **task configuration**, seed, producer — to a SHA-256 before

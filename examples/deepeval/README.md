@@ -64,8 +64,8 @@ B moved goalpost : TAMPERED   (expected TAMPERED)
 ```
 
 Scenario **B** is the whole point: the observed score (`0.90`) never changed.
-Only the *bar* moved — and because the bar was locked to `056e32e9…` before the
-run, moving it is detectable from the manifest alone, by anyone, offline.
+Only the *bar* moved — and because the bar was locked to `056e32e9…`, moving it
+is detectable from the manifest alone, by anyone, offline.
 
 ## The integration in three lines
 

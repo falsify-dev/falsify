@@ -18,6 +18,12 @@ numbers follow [Semantic Versioning](https://semver.org).
   the 3-of-29 count, which was withdrawn on 8 October 2026 after blind validation.
   Second pass the same day: the README (SynthID run order, the guarantee
   sentence), `docs/EMBED.md`, the deepeval README and `spec/v0.3-backlog/05`.
+  Later passes the same day: `docs/EMBED.md` and the README guarantee sentence
+  give the lock time as the producer's own clock unless the lock is anchored;
+  the spec pages eu-ai-act/article-12 and pre-registration no longer pose "has
+  not been edited since" as the question PRML answers; the lm-eval-harness,
+  reward-hacking-agents, deepeval and humaneval-walkthrough examples no longer
+  say the bar was fixed before the run or never moved.
 - `.github/actions/falsify-verify`: manifests are read, validated and hashed
   with the reference implementation (`falsify_prml`, which the action already
   installs) instead of a separate canonicalizer, so the action and

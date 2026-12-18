@@ -9,9 +9,9 @@ the run, at runtime, from the agent.
 This example adds the complementary layer: a **pre-commitment** over the
 episode's success criterion itself (metric, comparator, threshold, dataset
 hash, seed), sealed to a SHA-256 before the run. The runtime lock keeps the
-agent from patching the grader; the commitment lets a **third party** verify,
-long after the workspace is gone, that the bar was fixed in advance and never
-quietly moved. Different threat, different clock: one secures the hour of the
+agent from patching the grader; the commitment lets a **third party** check,
+long after the workspace is gone, that the bar shown matches the one committed
+at lock time. Different threat, different clock: one secures the hour of the
 experiment, the other the years after it.
 
 ## Run it
