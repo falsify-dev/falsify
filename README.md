@@ -66,7 +66,7 @@ It does not show that the run happened after that time, or that any reported res
 
 No install? Verify any manifest in-browser at [registry.falsify.dev](https://registry.falsify.dev). Byte-equivalent reference CLIs also ship for JS (`npm i -g falsify-js`), Go, and Rust.
 
-> **Live example.** [A pre-registered robustness evaluation of the open-source SynthID-Text watermark](https://falsify.dev/receipts/synthid-text-2026-10/): six pass bars fixed, hashed and timestamped (RFC 3161) on 11 October 2026, before the main run started. The results are on the same page, against those bars: 8 of 12 outcomes met and 4 not, with every output published and the scoring reproducible from them.
+> **Live example.** [A pre-registered robustness evaluation of the open-source SynthID-Text watermark](https://falsify.dev/receipts/synthid-text-2026-10/): six pass bars fixed, hashed and timestamped (RFC 3161) on 11 October 2026; by our own account the main run started after that. The results are on the same page, against those bars: 8 of 12 outcomes met and 4 not, with every output published and the scoring reproducible from them.
 
 ### What a receipt shows, and what it does not
 
@@ -111,7 +111,7 @@ This is measurable, not anecdotal. A June 2026 reporting framework for AI evalua
 
 **This isn't what MLflow, Docker, or Model Cards do.** MLflow tracks what happened during a run. Docker and DVC let you re-run. Model Cards and Datasheets describe a model after it ships. All three are *post-hoc* — written after the result is known. PRML is *pre-hoc*: the claim is committed before the result is observable. After the fact every other tool still lets you quietly adjust the story; PRML changes the hash and breaks the audit trail the moment you try.
 
-PRML does not prove an ML result is true. It proves that a specific evaluation claim was committed before it could be silently rewritten. That is a smaller guarantee than reproducibility — and a different one. It is evidence, not authority. The governance process that decides whether a model ships still decides; PRML independently proves which criteria object existed at the relevant time, outside the deployment's own history.
+PRML does not prove an ML result is true. It lets anyone check that a disclosed evaluation claim matches the one committed no later than the receipt time, so a claim rewritten after that no longer passes as the original. It does not show when the run happened. That is a smaller guarantee than reproducibility — and a different one. It is evidence, not authority. The governance process that decides whether a model ships still decides; PRML independently proves which criteria object existed at the relevant time, outside the deployment's own history.
 
 **Falsify fixes this with a single idea from science:** you must pre-register the claim *before* you run the experiment — the `falsify lock` → `falsify verify` flow shown at the top. If you change the spec after seeing the data, the hash changes, the audit trail breaks, and CI fails with exit code 3.
 

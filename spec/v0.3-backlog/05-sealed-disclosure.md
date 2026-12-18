@@ -35,9 +35,8 @@ Reuse the leaf/`suite_hash` machinery of issue 01 (claim tree) at the field
 level: each of the nine fields becomes a leaf `H(field_name || canonical
 value || per-field salt)`, the manifest hash becomes the root over the sorted
 leaves, and a producer can reveal any subset of fields with their salts and
-Merkle paths. A verifier can then check, for example, that the threshold was
-committed before the run while the dataset identity stays private, or the
-reverse.
+Merkle paths. A verifier can then check, for example, that a disclosed threshold matches the
+committed one while the dataset identity stays private, or the reverse.
 
 Properties to preserve: byte-equivalence across the four implementations;
 deterministic canonical form; `TAMPERED` semantics for any leaf whose

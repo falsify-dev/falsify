@@ -16,6 +16,8 @@ numbers follow [Semantic Versioning](https://semver.org).
   existed or when the run happened. Where a lock is not anchored, the lock time is
   stated as the producer's own clock. The README and `funding.json` no longer cite
   the 3-of-29 count, which was withdrawn on 8 October 2026 after blind validation.
+  Second pass the same day: the README (SynthID run order, the guarantee
+  sentence), `docs/EMBED.md`, the deepeval README and `spec/v0.3-backlog/05`.
 - `.github/actions/falsify-verify`: manifests are read, validated and hashed
   with the reference implementation (`falsify_prml`, which the action already
   installs) instead of a separate canonicalizer, so the action and

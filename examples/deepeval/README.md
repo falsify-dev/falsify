@@ -17,7 +17,7 @@ Every DeepEval metric carries a `threshold`, and `success = score >= threshold`.
 That threshold is exactly the knob a benchmark gets gamed on: a run fails at
 `0.95`, so someone quietly edits it to `0.85` and CI goes green. A naive
 `score >= threshold` check can't tell a pre-committed bar from one lowered after
-the fact. PRML can — because the bar was sealed to a hash before the run.
+the fact. PRML can: the bar is sealed to a hash at lock time, and a bar lowered after that no longer matches it.
 
 ## Files
 

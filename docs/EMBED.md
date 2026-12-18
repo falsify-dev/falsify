@@ -148,9 +148,10 @@ The CLI's exit codes are the API; all four reference impls agree:
 
 ## What PRML does and does not claim
 
-PRML proves a specific evaluation **bar** (metric, threshold, dataset, seed) was
-committed before the result could be silently rewritten. It does **not** prove
-the result is true, that the run was reproduced, or that the dataset is what it
+PRML lets anyone check that a disclosed evaluation **bar** (metric, threshold,
+dataset, seed) matches the one committed no later than the receipt time; a bar
+rewritten after that no longer matches. It does **not** prove when the run
+happened, that the result is true, that the run was reproduced, or that the dataset is what it
 claims to be. It is a smaller, sharper guarantee than reproducibility — and the
 right primitive to embed when you want "the claim can't move after the fact."
 
