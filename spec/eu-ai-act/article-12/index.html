@@ -105,12 +105,12 @@ footer.colophon a { color:var(--ink-3); text-decoration:none; border-bottom:1px 
 <aside class="disclaimer"><strong>Interpretive mapping, not legal advice.</strong> This crosswalk is published by Cüneyt Öztürk as an engineering pattern. It is not a legal opinion, a regulatory certification, or a conformity assessment. Article 12 obligations apply to the high-risk AI system as a whole; PRML is an evidence artefact that may support specific logging controls. Verify scope, applicability, and sufficiency with qualified counsel and your notified body before relying on it for compliance decisions.</aside>
 
 <h2>What Article 12 actually requires</h2>
-<p>Article 12(1) of the AI Act states that high-risk AI systems "shall technically allow for the automatic recording of events (<em>logs</em>) over the lifetime of the system." Article 12(2) qualifies that logging must be appropriate to the intended purpose. Article 12(3) enumerates the events that must be captured for systems referred to in Annex III §1(a) — biometric identification — and Article 12(4)–(5) extends logging to facilitate post-market monitoring under Article 72 and operation monitoring under Article 26(5).</p>
+<p>Article 12(1) of the AI Act states that high-risk AI systems "shall technically allow for the automatic recording of events (<em>logs</em>) over the lifetime of the system." Article 12(2) qualifies that logging must be appropriate to the intended purpose. Article 12(2)(b) and (c) cover logging that facilitates post-market monitoring under Article 72 and operation monitoring under Article 26(5), and Article 12(3) sets minimum logging for the biometric identification systems referred to in Annex III point 1(a).</p>
 
 <p>Three properties matter and tend to get missed:</p>
 <ul>
   <li><strong>Automatic.</strong> Not "we have a process." The system itself must emit the record.</li>
-  <li><strong>Tamper-evident.</strong> Implied by Article 12 read together with Article 18's ten-year retention. A log a provider can quietly edit is not a log.</li>
+  <li><strong>Tamper-evident, in practice.</strong> Article 12 does not prescribe it, and the logs it requires are kept under Article 19 for at least six months (the ten years in Article 18 apply to documentation). But a log a provider can quietly edit is weak evidence in an audit or a dispute.</li>
   <li><strong>Lifetime.</strong> The system's lifetime, not the deployment's. That likely outlives any specific MLOps stack you are using today.</li>
 </ul>
 
