@@ -28,14 +28,9 @@ on:
       - 'spec/test-vectors/**'
       - 'spec/v0.2/generate-candidates.py'
       - '.github/workflows/multi-lang-conformance.yml'
+  # No path filter on pull requests: "All four implementations agree" is meant
+  # to be a required check, and a required check that is skipped blocks the PR.
   pull_request:
-    paths:
-      - 'falsify.py'
-      - 'falsify_prml.py'
-      - 'impl/**'
-      - 'spec/test-vectors/**'
-      - 'spec/v0.2/generate-candidates.py'
-      - '.github/workflows/multi-lang-conformance.yml'
   schedule:
     # Daily at 04:00 UTC. Catches drift even when no code changes if a
     # dependency update silently shifts canonical bytes (e.g., a PyYAML
@@ -171,7 +166,7 @@ jobs:
 
       - uses: actions/setup-go@v7
         with:
-          go-version: '1.22'
+          go-version: '1.25'
 
       - name: Build
         run: |
