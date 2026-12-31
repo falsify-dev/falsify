@@ -10,11 +10,11 @@ A single-file Go implementation of PRML v0.1, demonstrating that the canonicaliz
 
 ## Build & run
 
-Requires Go ≥ 1.21. Standard library only — no external dependencies.
+Requires Go 1.25 or later. One dependency outside the standard library: `golang.org/x/text`, used for the Unicode NFC check.
 
 ```bash
 cd impl/go
-go build -o falsify-go ./falsify.go
+go build -o falsify-go .
 
 # Conformance suite
 ./falsify-go test-vectors ../../spec/test-vectors/v0.1/test-vectors.json
